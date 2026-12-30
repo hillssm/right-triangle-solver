@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
 import remarkMath from 'remark-math';
@@ -14,7 +13,8 @@ export default defineConfig({
   site: 'https://www.righttrianglesolver.com',
   trailingSlash: 'always',
   build: {
-    inlineStylesheets: 'auto'
+    inlineStylesheets: 'auto',
+    redirects: false
   },
 
   integrations: [
@@ -24,7 +24,6 @@ export default defineConfig({
     }),
     sitemap()
   ],
-  adapter: vercel(),
   vite: {
     plugins: [tailwindcss()],
     resolve: {

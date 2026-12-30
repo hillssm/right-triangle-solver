@@ -179,6 +179,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     background: var(--color-background);
     overflow-x: clip;
   }
